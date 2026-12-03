@@ -6,7 +6,11 @@ using System.Threading.Tasks;
 
 namespace Tic_Tac_Toe
 {
-    internal class Enums
+    public enum EstadoJuego
     {
+        EnCurso,
+        GanadorJugador1,
+        GanadorJugador2,
+        Empate
     }
 }
