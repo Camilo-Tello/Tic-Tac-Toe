@@ -29,5 +29,42 @@ namespace Tic_Tac_Toe
                 }
             }
         }
+
+        public void Dibujar()
+        {
+            Console.WriteLine("+---+---+---+");
+            Console.WriteLine("|   |   |   |");
+            Console.WriteLine("+---+---+---+");
+            Console.WriteLine("|   |   |   |");
+            Console.WriteLine("+---+---+---+");
+            Console.WriteLine("|   |   |   |");
+            Console.WriteLine("+---+---+---+");
+
+            for (int fila = 0; fila < 3; fila++)
+            {
+                for (int columna = 0; columna < 3; columna++)
+                {
+                    char simbolo = casillas[fila, columna];
+
+                    if (simbolo == jugador1.Simbolo)
+                    {
+                        DibujarSimbolo(simbolo, jugador1.Color, fila, columna);
+                    }
+                    else if (simbolo == jugador2.Simbolo)
+                    {
+                        DibujarSimbolo(simbolo, jugador2.Color, fila, columna);
+                    }
+                }
+            }
+        }
+
+        private void DibujarSimbolo(char simbolo, ConsoleColor color, int fila, int columna)
+        {
+            Console.SetCursorPosition(2 + columna * 4, 1 + fila * 2);
+
+            Console.ForegroundColor = color;
+            Console.Write(simbolo);
+            Console.ResetColor();
+        }
     }
 }
