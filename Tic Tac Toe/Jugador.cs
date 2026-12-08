@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-    namespace TicTacToe
+    namespace Tic_Tac_Toe
     {
         public class Jugador
         {
@@ -29,5 +29,5 @@ using System.Threading.Tasks;
                 Color = nuevoColor;
             }
         }
-
+    
 }
