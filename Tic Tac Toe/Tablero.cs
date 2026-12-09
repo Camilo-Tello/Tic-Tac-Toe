@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using TicTacToe;
 
 namespace Tic_Tac_Toe
 {
@@ -17,6 +16,8 @@ namespace Tic_Tac_Toe
         {
             this.jugador1 = jugador1;
             this.jugador2 = jugador2;
+
+            Limpiar();
         }
 
         public void Limpiar()
@@ -32,13 +33,14 @@ namespace Tic_Tac_Toe
 
         public void Dibujar()
         {
-            Console.WriteLine("+---+---+---+");
-            Console.WriteLine("|   |   |   |");
-            Console.WriteLine("+---+---+---+");
-            Console.WriteLine("|   |   |   |");
-            Console.WriteLine("+---+---+---+");
-            Console.WriteLine("|   |   |   |");
-            Console.WriteLine("+---+---+---+");
+            Console.WriteLine("    1   2   3");
+            Console.WriteLine("  +---+---+---+");
+            Console.WriteLine("1 |   |   |   |");
+            Console.WriteLine("  +---+---+---+");
+            Console.WriteLine("2 |   |   |   |");
+            Console.WriteLine("  +---+---+---+");
+            Console.WriteLine("3 |   |   |   |");
+            Console.WriteLine("  +---+---+---+");
 
             for (int fila = 0; fila < 3; fila++)
             {
@@ -60,7 +62,7 @@ namespace Tic_Tac_Toe
 
         private void DibujarSimbolo(char simbolo, ConsoleColor color, int fila, int columna)
         {
-            Console.SetCursorPosition(2 + columna * 4, 1 + fila * 2);
+            Console.SetCursorPosition(4 + columna * 4, 2 + fila * 2);
 
             Console.ForegroundColor = color;
             Console.Write(simbolo);
