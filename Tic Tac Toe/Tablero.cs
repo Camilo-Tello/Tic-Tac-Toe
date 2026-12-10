@@ -33,6 +33,8 @@ namespace Tic_Tac_Toe
 
         public void Dibujar()
         {
+            Console.ForegroundColor = ConsoleColor.White;
+
             Console.WriteLine("    1   2   3");
             Console.WriteLine("  +---+---+---+");
             Console.WriteLine("1 |   |   |   |");
@@ -41,6 +43,8 @@ namespace Tic_Tac_Toe
             Console.WriteLine("  +---+---+---+");
             Console.WriteLine("3 |   |   |   |");
             Console.WriteLine("  +---+---+---+");
+
+            Console.ResetColor();
 
             for (int fila = 0; fila < 3; fila++)
             {
