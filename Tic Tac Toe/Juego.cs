@@ -12,6 +12,7 @@ namespace Tic_Tac_Toe
         private Jugador jugador1;
         private Jugador jugador2;
         private Tablero tablero;
+        private HistorialPartidas historialPartidas;
 
         public Juego(Jugador jugador1, Jugador jugador2)
         {
@@ -24,13 +25,18 @@ namespace Tic_Tac_Toe
         {
             tablero.Limpiar();
             Jugador jugadorActual = jugador1;
+            EstadoJuego estadoJuego = EstadoJuego.EnCurso;
+            int turnos = 0;
 
-            while (true)
+            while (estadoJuego == EstadoJuego.EnCurso)
             {
                 Console.Clear();
+
                 tablero.Dibujar();
                 MostrarTurno(jugadorActual);
                 PedirYColocarJugada(jugadorActual);
+                turnos++;
+                estadoJuego = EvaluarEstado(jugadorActual);
 
                 if (jugadorActual == jugador1)
                 {
@@ -41,6 +47,8 @@ namespace Tic_Tac_Toe
                     jugadorActual = jugador1;
                 }
             }
+
+            CerrarPartida(estadoJuego, turnos);
         }
 
         private void MostrarTurno(Jugador jugadorActual)
@@ -87,6 +95,74 @@ namespace Tic_Tac_Toe
             }
 
             return respuesta;
+        }
+
+        private EstadoJuego EvaluarEstado(Jugador jugadorActual)
+        {
+            if (tablero.VerificarGanador(jugadorActual.Simbolo))
+            {
+                if (jugadorActual == jugador1)
+                {
+                    return EstadoJuego.GanadorJugador1;
+                }
+                else
+                {
+                    return EstadoJuego.GanadorJugador2;
+                }
+            }
+
+            if (tablero.EstaLleno())
+            {
+                return EstadoJuego.Empate;
+            }
+            else
+            {
+                return EstadoJuego.EnCurso;
+            }
+        }
+
+        private void CerrarPartida(EstadoJuego estadoJuego, int turnos)
+        {
+            string ganador = "";
+
+            if (estadoJuego == EstadoJuego.Empate)
+            {
+                Console.Clear();
+                Console.ForegroundColor = ConsoleColor.Yellow;
+
+                ganador = "Empate";
+
+                Console.Write("Empate!\nPresione cualquier tecla para volver al menú...");
+                Console.ReadKey(true);
+                
+                Console.ResetColor();
+            }
+            else if (estadoJuego == EstadoJuego.GanadorJugador1)
+            {
+                Console.Clear();
+                Console.ForegroundColor = jugador1.Color;
+
+                ganador = jugador1.Nombre;
+
+                Console.Write($"Gana {jugador1.Nombre} ({jugador1.Simbolo})!\nPresione cualquier tecla para volver al menú...");
+                Console.ReadKey(true);
+
+                Console.ResetColor();
+            }
+            else if (estadoJuego == EstadoJuego.GanadorJugador2)
+            {
+                Console.Clear();
+                Console.ForegroundColor = jugador2.Color;
+
+                ganador = jugador2.Nombre;
+
+                Console.Write($"Gana {jugador2.Nombre} ({jugador2.Simbolo})!\nPresione cualquier tecla para volver al menú...");
+                Console.ReadKey(true);
+
+                Console.ResetColor();
+            }
+
+            historialPartidas = new HistorialPartidas(ganador, turnos);
         }
     }
 }
