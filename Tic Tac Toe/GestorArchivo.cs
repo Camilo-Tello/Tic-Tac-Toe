@@ -18,5 +18,56 @@ namespace Tic_Tac_Toe
                 sW.WriteLine(historialPartidas.ToString());
             }
         }
+
+        public List<string> LeerPartidasArchivo()
+        {
+            List<string> lista = new List<string>();
+
+            try
+            {
+                StreamReader sR = new StreamReader("historial.txt");
+
+                using (sR)
+                {
+                    string linea;
+
+                    while ((linea = sR.ReadLine()) != null)
+                    {
+                        lista.Add(linea);
+                    }
+                }
+            }
+            catch (FileNotFoundException)
+            {
+
+            }
+
+            return lista;
+        }
+
+        public void MostrarHistorial()
+        {
+            List<string> historial = LeerPartidasArchivo();
+
+            if (historial.Count == 0)
+            {
+                Console.WriteLine("No hay partidas guardadas");
+
+                return;
+            }
+
+            int numeroPartida = 1;
+
+            for (int i = 0; i + 3 < historial.Count; i += 4)
+            {
+                Console.WriteLine($"Partida {numeroPartida}");
+                Console.WriteLine(historial[i]);
+                Console.WriteLine(historial[i + 1]);
+                Console.WriteLine(historial[i + 2]);
+                Console.WriteLine(historial[i + 3]);
+
+                numeroPartida++;
+            }
+        }
     }
 }
