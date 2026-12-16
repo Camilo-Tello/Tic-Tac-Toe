@@ -98,7 +98,42 @@ namespace Tic_Tac_Toe
 
         public void CambiarColores()
         {
+            Console.WriteLine("╔════════════════════════════════╗");
+            Console.WriteLine("║ 1. Cambiar color del jugador 1 ║");
+            Console.WriteLine("║ 2. Cambiar color del jugador 2 ║");
+            Console.WriteLine("║ 3. Volver                      ║");
+            Console.WriteLine("╚════════════════════════════════╝");
 
+            Console.Write("\n\nElige una opción (1, 2, 3): ");
+            int opcion;
+
+            while (!int.TryParse(Console.ReadLine(), out opcion) || opcion < 1 || opcion > 3)
+            {
+                Console.Clear();
+                Console.WriteLine("Opción no válida. Elija un número del 1 al 3.");
+                Thread.Sleep(3000);
+
+                Console.WriteLine("╔════════════════════════════════╗");
+                Console.WriteLine("║ 1. Cambiar color del jugador 1 ║");
+                Console.WriteLine("║ 2. Cambiar color del jugador 2 ║");
+                Console.WriteLine("║ 3. Volver                      ║");
+                Console.WriteLine("╚════════════════════════════════╝");
+
+                Console.Write("\n\nElige una opción (1, 2, 3): ");
+
+            }
+
+            switch (opcion)
+            {
+                case 1:
+                    OpcionesColor(jugador1, jugador2);
+                    break;
+                case 2:
+                    OpcionesColor(jugador2, jugador1);
+                    break;
+                case 3:
+                    return;
+            }
         }
 
         private void AsignarNuevoSimbolo(Jugador jugador, Jugador rival)
@@ -130,6 +165,121 @@ namespace Tic_Tac_Toe
             }
 
             jugador.Simbolo = nuevoSimbolo;
+        }
+
+        private void OpcionesColor(Jugador jugador, Jugador rival)
+        {
+            Console.WriteLine("╔═════════════╗");
+            Console.WriteLine("║   COLORES   ║");
+            Console.WriteLine("╠═════════════╣");
+            Console.WriteLine("║ 1. Azul     ║");
+            Console.WriteLine("║ 2. Rojo     ║");
+            Console.WriteLine("║ 3. Amarillo ║");
+            Console.WriteLine("║ 4. Verde    ║");
+            Console.WriteLine("║ 5. Magenta  ║");
+            Console.WriteLine("║ 6. Cyan     ║");
+            Console.WriteLine("╚═════════════╝");
+
+            Console.Write($"\n\nIngrese el nuevo color para {jugador} (1 - 6): ");
+            int opcion;
+
+            while (!int.TryParse(Console.ReadLine(), out opcion) || opcion < 1 || opcion > 6)
+            {
+                Console.Clear();
+                Console.WriteLine("Opción no válida. Elija un número del 1 al 6.");
+                Thread.Sleep(3000);
+
+                Console.WriteLine("╔═════════════╗");
+                Console.WriteLine("║   COLORES   ║");
+                Console.WriteLine("╠═════════════╣");
+                Console.WriteLine("║ 1. Azul     ║");
+                Console.WriteLine("║ 2. Rojo     ║");
+                Console.WriteLine("║ 3. Amarillo ║");
+                Console.WriteLine("║ 4. Verde    ║");
+                Console.WriteLine("║ 5. Magenta  ║");
+                Console.WriteLine("║ 6. Cyan     ║");
+                Console.WriteLine("╚═════════════╝");
+
+                Console.Write($"\n\nIngrese el nuevo color para {jugador} (1 - 6): ");
+            }
+
+            ConsoleColor color = jugador.Color;
+
+            switch (opcion)
+            {
+                case 1:
+                    color = ConsoleColor.Blue;
+                    break;
+                case 2:
+                    color = ConsoleColor.Red;
+                    break;
+                case 3:
+                    color = ConsoleColor.Yellow;
+                    break;
+                case 4:
+                    color = ConsoleColor.Green;
+                    break;
+                case 5:
+                    color = ConsoleColor.Magenta;
+                    break;
+                case 6:
+                    color = ConsoleColor.Cyan;
+                    break;
+            }
+
+            while (color == rival.Color)
+            {
+                Console.Clear();
+                Console.WriteLine("El color debe ser diferente al del rival.");
+                Thread.Sleep(3000);
+
+                Console.WriteLine("╔═════════════╗");
+                Console.WriteLine("║   COLORES   ║");
+                Console.WriteLine("╠═════════════╣");
+                Console.WriteLine("║ 1. Azul     ║");
+                Console.WriteLine("║ 2. Rojo     ║");
+                Console.WriteLine("║ 3. Amarillo ║");
+                Console.WriteLine("║ 4. Verde    ║");
+                Console.WriteLine("║ 5. Magenta  ║");
+                Console.WriteLine("║ 6. Cyan     ║");
+                Console.WriteLine("╚═════════════╝");
+
+                Console.Write($"\n\nIngrese el nuevo color para {jugador} (1 - 6): ");
+
+                while (!int.TryParse(Console.ReadLine(), out opcion) ||
+                       opcion < 1 || opcion > 6)
+                {
+                    Console.WriteLine("Opción no válida. Elija un número del 1 al 6.");
+                    Console.Write($"Ingrese el nuevo color para {jugador} (1 - 6): ");
+                }
+
+                switch (opcion)
+                {
+                    case 1:
+                        color = ConsoleColor.Blue;
+                        break;
+                    case 2:
+                        color = ConsoleColor.Red;
+                        break;
+                    case 3:
+                        color = ConsoleColor.Yellow;
+                        break;
+                    case 4:
+                        color = ConsoleColor.Green;
+                        break;
+                    case 5:
+                        color = ConsoleColor.Magenta;
+                        break;
+                    case 6:
+                        color = ConsoleColor.Cyan;
+                        break;
+                }
+            }
+
+            jugador.CambiarColor(color);
+            Console.Clear();
+            Console.Write("Color cambiado con éxito! Presione cualquier tecla...");
+            Console.ReadKey(true);
         }
     }
 }
