@@ -62,6 +62,8 @@ namespace Tic_Tac_Toe
                     }
                 }
             }
+
+            Console.SetCursorPosition(0, 8);
         }
 
         private void DibujarSimbolo(char simbolo, ConsoleColor color, int fila, int columna)

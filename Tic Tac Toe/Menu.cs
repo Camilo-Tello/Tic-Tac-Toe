@@ -45,6 +45,8 @@ namespace Tic_Tac_Toe
                     Console.WriteLine("Opción no válida. Elija un número del 1 al 4.");
                     Thread.Sleep(3000);
 
+                    Console.Clear();
+
                     Console.WriteLine("╔══════════════════════════════╗");
                     Console.WriteLine("║        MENÚ PRINCIPAL        ║");
                     Console.WriteLine("╠══════════════════════════════╣");

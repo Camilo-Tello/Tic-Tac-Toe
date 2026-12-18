@@ -13,9 +13,9 @@ namespace Tic_Tac_Toe
         {
             Jugador jugador1 = new Jugador("Jugador 1", 'X', ConsoleColor.Blue);
             Jugador jugador2 = new Jugador("Jugador 2", 'O', ConsoleColor.Red);
-            Juego juego = new Juego(jugador1, jugador2);
-            Personalizacion personalizacion = new Personalizacion(jugador1, jugador2);
             GestorArchivo gestorArchivo = new GestorArchivo();
+            Juego juego = new Juego(jugador1, jugador2, gestorArchivo);
+            Personalizacion personalizacion = new Personalizacion(jugador1, jugador2);
             Menu menu = new Menu(juego, personalizacion, gestorArchivo);
 
             menu.MostrarMenu();

@@ -20,25 +20,32 @@ namespace Tic_Tac_Toe
 
         public void MostrarMenu()
         {
+            Console.Clear();
+
             Console.WriteLine("╔═════════════════════╗");
             Console.WriteLine("║ 1. Cambiar símbolos ║");
             Console.WriteLine("║ 2. Cambiar colores  ║");
-            Console.WriteLine("║ 3. Volver           ║");
+            Console.WriteLine("║ 3. Cambiar nombres  ║");
+            Console.WriteLine("║ 4. Volver           ║");
             Console.WriteLine("╚═════════════════════╝");
 
-            Console.Write("\n\nElige una opción (1, 2, 3): ");
+            Console.Write("\n\nElige una opción (1 - 4): ");
             int opcion;
 
-            while (!int.TryParse(Console.ReadLine(), out opcion) || opcion < 1 || opcion > 3)
+            while (!int.TryParse(Console.ReadLine(), out opcion) || opcion < 1 || opcion > 4)
             {
                 Console.Clear();
-                Console.WriteLine("Opción no válida. Elija un número del 1 al 3.");
+
+                Console.WriteLine("Opción no válida. Elija un número del 1 al 4.");
                 Thread.Sleep(3000);
+
+                Console.Clear();
 
                 Console.WriteLine("╔═════════════════════╗");
                 Console.WriteLine("║ 1. Cambiar símbolos ║");
                 Console.WriteLine("║ 2. Cambiar colores  ║");
-                Console.WriteLine("║ 3. Volver           ║");
+                Console.WriteLine("║ 3. Cambiar nombres  ║");
+                Console.WriteLine("║ 4. Volver           ║");
                 Console.WriteLine("╚═════════════════════╝");
 
                 Console.Write("\n\nElige una opción (1, 2, 3): ");
@@ -53,12 +60,17 @@ namespace Tic_Tac_Toe
                     CambiarColores();
                     break;
                 case 3:
+                    CambiarNombres();
+                    break;
+                case 4:
                     return;
             }
         }
 
         public void CambiarSimbolos()
         {
+            Console.Clear();
+
             Console.WriteLine("╔══════════════════════════════════╗");
             Console.WriteLine("║ 1. Cambiar símbolo del jugador 1 ║");
             Console.WriteLine("║ 2. Cambiar símbolo del jugador 2 ║");
@@ -71,6 +83,7 @@ namespace Tic_Tac_Toe
             while (!int.TryParse(Console.ReadLine(), out opcion) || opcion < 1 || opcion > 3)
             {
                 Console.Clear();
+
                 Console.WriteLine("Opción no válida. Elija un número del 1 al 3.");
                 Thread.Sleep(3000);
 
@@ -98,6 +111,8 @@ namespace Tic_Tac_Toe
 
         public void CambiarColores()
         {
+            Console.Clear();
+
             Console.WriteLine("╔════════════════════════════════╗");
             Console.WriteLine("║ 1. Cambiar color del jugador 1 ║");
             Console.WriteLine("║ 2. Cambiar color del jugador 2 ║");
@@ -110,6 +125,7 @@ namespace Tic_Tac_Toe
             while (!int.TryParse(Console.ReadLine(), out opcion) || opcion < 1 || opcion > 3)
             {
                 Console.Clear();
+
                 Console.WriteLine("Opción no válida. Elija un número del 1 al 3.");
                 Thread.Sleep(3000);
 
@@ -133,6 +149,84 @@ namespace Tic_Tac_Toe
                     break;
                 case 3:
                     return;
+            }
+        }
+
+        private void CambiarNombres()
+        {
+            Console.Clear();
+
+            Console.WriteLine("╔═════════════════════════════════╗");
+            Console.WriteLine("║ 1. Cambiar nombre del jugador 1 ║");
+            Console.WriteLine("║ 2. Cambiar nombre del jugador 2 ║");
+            Console.WriteLine("║ 3. Volver                       ║");
+            Console.WriteLine("╚═════════════════════════════════╝");
+
+            Console.Write("\n\nElige una opción (1, 2, 3): ");
+            int opcion;
+
+            while (!int.TryParse(Console.ReadLine(), out opcion) ||
+                   opcion < 1 || opcion > 3)
+            {
+                Console.Clear();
+                Console.WriteLine("Opción no válida. Elija un número del 1 al 3.");
+                Thread.Sleep(3000);
+
+                Console.Clear();
+                Console.WriteLine("╔═════════════════════════════════╗");
+                Console.WriteLine("║ 1. Cambiar nombre del jugador 1 ║");
+                Console.WriteLine("║ 2. Cambiar nombre del jugador 2 ║");
+                Console.WriteLine("║ 3. Volver                       ║");
+                Console.WriteLine("╚═════════════════════════════════╝");
+
+                Console.Write("\n\nElige una opción (1, 2, 3): ");
+            }
+
+            if (opcion == 3)
+            {
+                return;
+            }
+
+            Jugador jugador;
+            Jugador rival;
+
+            if (opcion == 1)
+            {
+                jugador = jugador1;
+                rival = jugador2;
+            }
+            else
+            {
+                jugador = jugador2;
+                rival = jugador1;
+            }
+
+            string nuevoNombre;
+
+            while (true)
+            {
+                Console.Clear();
+                Console.Write($"Ingrese el nuevo nombre para {jugador.Nombre}: ");
+                nuevoNombre = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(nuevoNombre))
+                {
+                    Console.WriteLine("El nombre no puede estar vacío ni contener solo espacios.");
+                }
+                else if (string.Equals(
+                             nuevoNombre.Trim(),
+                             rival.Nombre.Trim(),
+                             StringComparison.OrdinalIgnoreCase))
+                {
+                    Console.WriteLine($"El nombre debe ser diferente al del rival ({rival.Nombre}).");
+                }
+                else
+                {
+                    jugador.Nombre = nuevoNombre.Trim();
+                    break;
+                }
+
+                Thread.Sleep(3000);
             }
         }
 
@@ -169,6 +263,8 @@ namespace Tic_Tac_Toe
 
         private void OpcionesColor(Jugador jugador, Jugador rival)
         {
+            Console.Clear();
+
             Console.WriteLine("╔═════════════╗");
             Console.WriteLine("║   COLORES   ║");
             Console.WriteLine("╠═════════════╣");
@@ -186,6 +282,7 @@ namespace Tic_Tac_Toe
             while (!int.TryParse(Console.ReadLine(), out opcion) || opcion < 1 || opcion > 6)
             {
                 Console.Clear();
+
                 Console.WriteLine("Opción no válida. Elija un número del 1 al 6.");
                 Thread.Sleep(3000);
 
@@ -232,6 +329,7 @@ namespace Tic_Tac_Toe
                 Console.Clear();
                 Console.WriteLine("El color debe ser diferente al del rival.");
                 Thread.Sleep(3000);
+                Console.Clear();
 
                 Console.WriteLine("╔═════════════╗");
                 Console.WriteLine("║   COLORES   ║");

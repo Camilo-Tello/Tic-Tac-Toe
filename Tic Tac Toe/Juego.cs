@@ -13,12 +13,14 @@ namespace Tic_Tac_Toe
         private Jugador jugador2;
         private Tablero tablero;
         private HistorialPartidas historialPartidas;
+        private GestorArchivo gestorArchivo;
 
-        public Juego(Jugador jugador1, Jugador jugador2)
+        public Juego(Jugador jugador1, Jugador jugador2, GestorArchivo gestorArchivo)
         {
             this.jugador1 = jugador1;
             this.jugador2 = jugador2;
             this.tablero = new Tablero(this.jugador1, this.jugador2);
+            this.gestorArchivo = gestorArchivo;
         }
 
         public void Jugar()
@@ -47,6 +49,17 @@ namespace Tic_Tac_Toe
                     jugadorActual = jugador1;
                 }
             }
+
+            Console.SetCursorPosition(0, 0);
+            tablero.Dibujar();
+
+            for (int fila = 8; fila <= 10; fila++)
+            {
+                Console.SetCursorPosition(0, fila);
+                Console.Write(new string(' ', Console.WindowWidth));
+            }
+
+            Console.SetCursorPosition(0, 8);
 
             CerrarPartida(estadoJuego, turnos);
         }
@@ -127,42 +140,40 @@ namespace Tic_Tac_Toe
 
             if (estadoJuego == EstadoJuego.Empate)
             {
-                Console.Clear();
                 Console.ForegroundColor = ConsoleColor.Yellow;
 
                 ganador = "Empate";
 
+                Console.ResetColor();
+
                 Console.Write("Empate!\nPresione cualquier tecla para volver al menú...");
                 Console.ReadKey(true);
-                
-                Console.ResetColor();
             }
             else if (estadoJuego == EstadoJuego.GanadorJugador1)
             {
-                Console.Clear();
                 Console.ForegroundColor = jugador1.Color;
 
                 ganador = jugador1.Nombre;
 
-                Console.Write($"Gana {jugador1.Nombre} ({jugador1.Simbolo})!\nPresione cualquier tecla para volver al menú...");
-                Console.ReadKey(true);
-
+                Console.WriteLine($"Gana {jugador1.Nombre} ({jugador1.Simbolo})!");
                 Console.ResetColor();
+                Console.Write("Presione cualquier tecla para volver al menú...");
+                Console.ReadKey(true);
             }
             else if (estadoJuego == EstadoJuego.GanadorJugador2)
             {
-                Console.Clear();
                 Console.ForegroundColor = jugador2.Color;
 
                 ganador = jugador2.Nombre;
 
-                Console.Write($"Gana {jugador2.Nombre} ({jugador2.Simbolo})!\nPresione cualquier tecla para volver al menú...");
-                Console.ReadKey(true);
-
+                Console.WriteLine($"Gana {jugador1.Nombre} ({jugador1.Simbolo})!");
                 Console.ResetColor();
+                Console.Write("Presione cualquier tecla para volver al menú...");
+                Console.ReadKey(true);
             }
 
             historialPartidas = new HistorialPartidas(ganador, turnos);
+            gestorArchivo.GuardarPartida(historialPartidas);
         }
     }
 }
