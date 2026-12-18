@@ -48,7 +48,7 @@ namespace Tic_Tac_Toe
                 Console.WriteLine("║ 4. Volver           ║");
                 Console.WriteLine("╚═════════════════════╝");
 
-                Console.Write("\n\nElige una opción (1, 2, 3): ");
+                Console.Write("\n\nElige una opción (1 - 4): ");
             }
 
             switch (opcion)

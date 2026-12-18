@@ -144,9 +144,11 @@ namespace Tic_Tac_Toe
 
                 ganador = "Empate";
 
+                Console.WriteLine("Empate!");
+
                 Console.ResetColor();
 
-                Console.Write("Empate!\nPresione cualquier tecla para volver al menú...");
+                Console.Write("Presione cualquier tecla para volver al menú...");
                 Console.ReadKey(true);
             }
             else if (estadoJuego == EstadoJuego.GanadorJugador1)
@@ -166,7 +168,7 @@ namespace Tic_Tac_Toe
 
                 ganador = jugador2.Nombre;
 
-                Console.WriteLine($"Gana {jugador1.Nombre} ({jugador1.Simbolo})!");
+                Console.WriteLine($"Gana {jugador2.Nombre} ({jugador2.Simbolo})!");
                 Console.ResetColor();
                 Console.Write("Presione cualquier tecla para volver al menú...");
                 Console.ReadKey(true);
